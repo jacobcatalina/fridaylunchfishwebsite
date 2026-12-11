@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouse Go · Leaderboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/warehouse/board.css" />
+</head>
+<body>
+  <div class="board">
+    <header class="b-header">
+      <div class="b-title">
+        <h1>Warehouse <span>Go</span></h1>
+        <div class="live"><i></i> LIVE LEADERBOARD</div>
+      </div>
+      <div class="b-totals">
+        <div><strong id="t-players">0</strong><span>operators</span></div>
+        <div><strong id="t-deliveries">0</strong><span>deliveries</span></div>
+        <div><strong id="t-crashes">0</strong><span>crashes</span></div>
+      </div>
+      <div class="qr">
+        <img id="qr-img" alt="QR code to play" width="120" height="120" />
+        <div>
+          <strong>Scan to play</strong>
+          <span id="qr-url"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="b-main">
+      <section class="b-left">
+        <div class="leader" id="leader">
+          <canvas id="leader-robot"></canvas>
+          <div class="leader-info">
+            <div class="leader-tag">👑 Current leader</div>
+            <div class="leader-name" id="leader-name">Waiting for the first delivery…</div>
+            <div class="leader-stats" id="leader-stats"></div>
+          </div>
+          <div class="leader-score" id="leader-score"></div>
+        </div>
+        <table class="ranks">
+          <thead>
+            <tr><th>#</th><th>Operator</th><th>Progress</th><th class="num">Time</th><th class="num">Crashes</th><th class="num">Score</th></tr>
+          </thead>
+          <tbody id="rank-rows"></tbody>
+        </table>
+      </section>
+
+      <aside class="b-right">
+        <div class="panel">
+          <h2>⚡ Fastest per level</h2>
+          <ol id="fastest" class="fastest"></ol>
+        </div>
+        <div class="panel feed-panel">
+          <h2>📦 Live deliveries</h2>
+          <ul id="feed" class="feed"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div id="banner" class="banner hidden"></div>
+  <script type="module" src="/src/warehouse/board.js"></script>
+</body>
+</html>

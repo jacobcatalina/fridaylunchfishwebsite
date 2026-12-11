@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14161a" />
+  <title>Warehouse Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/warehouse/warehouse.css" />
+</head>
+<body>
+  <!-- Name entry -->
+  <section id="screen-name" class="screen">
+    <div class="name-wrap">
+      <canvas id="title-robot" class="title-robot"></canvas>
+      <h1 class="logo">Warehouse <span>Go</span></h1>
+      <p class="tagline">Draw a safe route. Deliver the cart. Beat your teammates.</p>
+      <form id="name-form" class="name-form" autocomplete="off">
+        <label for="name-input">Your display name</label>
+        <input id="name-input" maxlength="16" placeholder="e.g. Sam" required />
+        <button type="submit" class="btn btn-go">Start shift ▶</button>
+      </form>
+      <a class="small-link" href="/">← All games</a>
+    </div>
+  </section>
+
+  <!-- Level select -->
+  <section id="screen-levels" class="screen hidden">
+    <header class="topbar">
+      <a class="icon-btn" href="/" aria-label="All games">🏠</a>
+      <div class="topbar-title">
+        <div class="logo small">Warehouse <span>Go</span></div>
+      </div>
+      <button id="mute-btn" class="icon-btn" aria-label="Toggle sound">🔊</button>
+    </header>
+    <div class="player-card">
+      <div>
+        <div class="player-name" id="player-name"></div>
+        <button id="rename-btn" class="link-btn">change name</button>
+      </div>
+      <div class="player-stats">
+        <div><strong id="stat-score">0</strong><span>score</span></div>
+        <div><strong id="stat-levels">0/8</strong><span>levels</span></div>
+        <div><strong id="stat-rank">–</strong><span>rank</span></div>
+      </div>
+    </div>
+    <div id="level-list" class="level-list"></div>
+    <p class="net-status" id="net-status"></p>
+  </section>
+
+  <!-- Play -->
+  <section id="screen-play" class="screen hidden">
+    <header class="topbar">
+      <button id="back-btn" class="icon-btn" aria-label="Back to levels">←</button>
+      <div class="topbar-title">
+        <div class="level-num" id="play-level-num">Level 1</div>
+        <div class="level-name" id="play-level-name"></div>
+      </div>
+      <div class="clock" id="clock">0.0s</div>
+    </header>
+    <div class="hud">
+      <span id="hud-moves">Moves 0</span>
+      <span id="hud-deadline" class="deadline hidden"><span class="deadline-bar"><i id="deadline-fill"></i></span><b id="deadline-text">25s</b></span>
+      <span id="hud-penalty" class="penalty"></span>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="board-wrap" id="board-wrap">
+      <canvas id="board"></canvas>
+    </div>
+    <div class="controls">
+      <button id="clear-btn" class="btn btn-ghost">Clear</button>
+      <button id="go-btn" class="btn btn-go" disabled>GO ▶</button>
+    </div>
+  </section>
+
+  <!-- Delivered overlay -->
+  <div id="result" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="card">
+      <div class="stars" id="result-stars"></div>
+      <h2>Delivered!</h2>
+      <p class="best-flag hidden" id="result-best">🏅 New personal best</p>
+      <table class="breakdown">
+        <tr><td>Delivery</td><td id="r-delivery">+500</td></tr>
+        <tr><td>Route <small id="r-eff-pct"></small></td><td id="r-eff">+0</td></tr>
+        <tr><td>Speed <small id="r-time"></small></td><td id="r-speed">+0</td></tr>
+        <tr class="total"><td>Score</td><td id="r-total">0</td></tr>
+      </table>
+      <p class="result-note" id="result-note"></p>
+      <div class="card-actions">
+        <button id="replay-btn" class="btn btn-ghost">↻ Replay</button>
+        <button id="next-btn" class="btn btn-go">Next ▶</button>
+      </div>
+      <button id="levels-btn" class="link-btn">All levels</button>
+    </div>
+  </div>
+
+  <!-- Crash overlay -->
+  <div id="fail" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="card fail">
+      <div class="fail-icon">💥</div>
+      <h2>Delivery failed</h2>
+      <p id="fail-text"></p>
+      <p class="penalty-big" id="fail-penalty">+5s</p>
+      <button id="retry-btn" class="btn btn-go">Edit route &amp; retry</button>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+  <script type="module" src="/src/warehouse/main.js"></script>
+</body>
+</html>

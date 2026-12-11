@@ -212,3 +212,36 @@ licensing checklist, and build order.
 ## Idea Parking Lot
 
 - 
+
+---
+
+# Warehouse Go
+
+A route-drawing puzzle based on Amazon's Proteus robot. Players drag a route
+from the robot to the blue drop-off, press GO, and avoid racks, restricted
+zones, pickers, and other robots. 8 levels, unlocked in order, replay allowed.
+
+| Page | URL |
+|---|---|
+| Game picker | `/` |
+| Friday Fishing | `/fishing.html` |
+| Warehouse Go (phones) | `/warehouse.html` |
+| Leaderboard (projector, shows a QR code) | `/warehouse-board.html` |
+
+**Scoring (max 1000 per level):** 500 for delivering, up to 300 for route
+efficiency (shortest safe route / your route), and up to 200 for speed (full
+points at par time, zero at 4x par). The clock runs from when the level opens.
+A crash adds 5s and a missed deadline (levels 6-8) adds 10s. The best score per
+level counts, and the leaderboard ranks by the total.
+
+**Shared data:** playhtml room `warehouse-go`, separate from fishing. Rooms
+are namespaced by hostname, so localhost testing doesn't touch the live board.
+
+**Admin:**
+- `/warehouse-board.html?admin=1`: "Clear leaderboard" starts a new round.
+  Open player pages reset their progress within about 4 seconds.
+- `/warehouse.html?admin=1`: unlock all levels, or reset your own progress.
+
+**Editing levels:** change `src/warehouse/levels.js`, then run
+`node scripts/check-levels.mjs`. It checks that every level is solvable and
+prints the `optimal` move count to put in the level.
